@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { MessageCircle, Mail, Linkedin, Github } from 'lucide-react';
+import { MessageCircle, Mail, Linkedin, Github, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Starfield } from '@/components/Starfield';
 import { ContactModal } from '@/components/ContactModal';
@@ -9,15 +9,21 @@ export function Hero() {
   const [isLoaded, setIsLoaded] = useState(false);
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
 
+  const [scrolled, setScrolled] = useState(false);
+
   useEffect(() => {
     setIsLoaded(true);
+    const onScroll = () => setScrolled(window.scrollY > 80);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   return (
     <>
       <section
         ref={containerRef}
-        className="relative min-h-screen flex items-center justify-center overflow-hidden bg-black"
+        className="relative min-h-[100svh] flex items-center justify-center overflow-hidden bg-black py-10 sm:py-0"
       >
         {/* Starfield background */}
         <Starfield />
@@ -32,7 +38,7 @@ export function Hero() {
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           {/* Profile Photo */}
           <div 
-            className="mb-8"
+            className="mb-6 sm:mb-8"
             style={{
               opacity: isLoaded ? 1 : 0,
               transform: isLoaded ? 'scale(1)' : 'scale(0.8)',
@@ -40,7 +46,7 @@ export function Hero() {
             }}
           >
             <div className="relative inline-block">
-              <div className="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-2 border-lime/30 shadow-glow mx-auto">
+              <div className="w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-2 border-lime/30 shadow-glow mx-auto">
                 <img 
                   src="/profile.png" 
                   alt="Lucas Daniel Gomez - ResourceLDG"
@@ -80,7 +86,7 @@ export function Hero() {
 
           {/* Description */}
           <p
-            className="text-base sm:text-lg text-gray-3 max-w-2xl mx-auto mb-10 leading-relaxed"
+            className="text-base sm:text-lg text-gray-3 max-w-2xl mx-auto mb-7 sm:mb-10 leading-relaxed"
             style={{
               opacity: isLoaded ? 1 : 0,
               transform: isLoaded ? 'translateY(0)' : 'translateY(30px)',
@@ -94,7 +100,7 @@ export function Hero() {
 
           {/* CTA Buttons */}
           <div 
-            className="flex flex-col sm:flex-row gap-4 justify-center mb-12"
+            className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center mb-7 sm:mb-12"
             style={{
               opacity: isLoaded ? 1 : 0,
               transform: isLoaded ? 'scale(1)' : 'scale(0)',
@@ -159,6 +165,25 @@ export function Hero() {
               <Github className="w-5 h-5" />
             </a>
           </div>
+            {/* Señal de continuidad: invita a bajar y desaparece al hacerlo */}
+            <a
+              href="#proyectos"
+              aria-label="Bajar a los proyectos"
+              className="scroll-cue mt-8 sm:mt-12 inline-flex flex-col items-center gap-2 text-gray-3 hover:text-lime transition-colors"
+              style={{
+                opacity: isLoaded && !scrolled ? 1 : 0,
+                transform: `translateY(${isLoaded && !scrolled ? '0' : '12px'})`,
+                transition: 'opacity .6s ease 1.6s, transform .6s ease 1.6s',
+                pointerEvents: scrolled ? 'none' : 'auto',
+              }}
+              tabIndex={scrolled ? -1 : 0}
+            >
+              <span className="text-[11px] uppercase tracking-[0.25em]">Seguí bajando</span>
+              <span className="relative w-6 h-10 rounded-full border border-current flex justify-center" aria-hidden="true">
+                <span className="scroll-cue-dot mt-2 w-1 h-2 rounded-full bg-lime" />
+              </span>
+              <ChevronDown className="scroll-cue-chevron w-4 h-4 -mt-1" aria-hidden="true" />
+            </a>
         </div>
 
         {/* Bottom gradient fade */}

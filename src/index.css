@@ -251,3 +251,20 @@
   from { top: -6px; }
   to { top: 100%; }
 }
+
+/* Indicador «seguí bajando» */
+.scroll-cue-dot {
+  animation: cue-dot 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+.scroll-cue-chevron {
+  animation: cue-bounce 1.8s ease-in-out infinite;
+}
+@keyframes cue-dot {
+  0% { transform: translateY(0); opacity: 1; }
+  70% { transform: translateY(14px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+@keyframes cue-bounce {
+  0%, 100% { transform: translateY(0); opacity: 0.5; }
+  50% { transform: translateY(6px); opacity: 1; }
+}
