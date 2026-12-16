@@ -8,7 +8,8 @@ const proyectos = [
     resumen:
       'Sistema de operaciones con humano en el circuito para un pequeño negocio: mensajes de WhatsApp, transcripción local, registro auditable y asistentes de IA que proponen mientras una persona aprueba.',
     tags: ['Python', 'FastAPI', 'WhatsApp', 'Whisper local', 'PostgreSQL', 'MCP'],
-    href: null as string | null,
+    href: './casos/estiba/' as string | null,
+    caso: true,
   },
   {
     nombre: 'homelab',
@@ -17,6 +18,7 @@ const proyectos = [
       'Servidor propio reproducible como código: hardening CIS, red privada, monitoreo, respaldos y CI.',
     tags: ['Ansible', 'Docker Compose', 'CIS', 'Tailscale', 'Monitoreo'],
     href: 'https://github.com/resourceldg/homelab',
+    caso: false,
   },
   {
     nombre: 'panol-iot',
@@ -25,6 +27,7 @@ const proyectos = [
       'Control de acceso y trazabilidad para un pañol escolar: núcleo de máquina de estados puro y adaptadores MQTT/HTTP.',
     tags: ['ESP32', 'MQTT', 'HTTP', 'Máquina de estados'],
     href: 'https://github.com/resourceldg/panol-iot',
+    caso: false,
   },
   {
     nombre: 'ia-iot-cuadernos',
@@ -33,6 +36,7 @@ const proyectos = [
       'Cuadernos para enseñar IA aplicada a IoT: agentes, ciclo de vida del dato, redes neuronales desde cero y un modelo de lenguaje entrenado en CPU. Sin GPU y sin conexión.',
     tags: ['Jupyter', 'Python', 'IA', 'ISFT N.º 238'],
     href: 'https://github.com/resourceldg/ia-iot-cuadernos',
+    caso: false,
   },
 ];
 
@@ -69,6 +73,7 @@ function Card({ p, index, visible }: { p: (typeof proyectos)[number]; index: num
           </span>
         </div>
         <p className="text-gray-3 text-sm sm:text-base leading-relaxed mb-6 flex-1">{p.resumen}</p>
+        {p.caso && <span className="text-sm font-medium text-lime mb-4">Leer el caso de estudio (en inglés) →</span>}
         <ul className="flex flex-wrap gap-2" aria-label="Tecnologías">
           {p.tags.map((t) => (
             <li key={t} className="text-xs px-2.5 py-1 rounded-full bg-black/60 border border-gray-2 text-gray-3">
@@ -81,7 +86,12 @@ function Card({ p, index, visible }: { p: (typeof proyectos)[number]; index: num
   );
 
   return p.href ? (
-    <a href={p.href} target="_blank" rel="noopener noreferrer" className="block h-full rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime" aria-label={`${p.nombre} en GitHub`}>
+    <a
+      href={p.href}
+      {...(p.caso ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+      className="block h-full rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime"
+      aria-label={p.caso ? `${p.nombre}: caso de estudio` : `${p.nombre} en GitHub`}
+    >
       {body}
     </a>
   ) : (

@@ -235,3 +235,19 @@
     transition-delay: 0ms !important;
   }
 }
+
+/* Punto que recorre las flechas del diagrama */
+.flow-dot {
+  position: absolute;
+  left: -2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: #2dd4bf;
+  box-shadow: 0 0 8px #2dd4bf;
+  animation: flow 1.6s linear infinite;
+}
+@keyframes flow {
+  from { top: -6px; }
+  to { top: 100%; }
+}
