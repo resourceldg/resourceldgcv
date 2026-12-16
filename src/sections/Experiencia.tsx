@@ -83,8 +83,6 @@ export function Experiencia() {
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsVisible(true);
-          // Animate line progress
-          setTimeout(() => setLineProgress(100), 300);
           observer.unobserve(entry.target);
         }
       },
@@ -95,7 +93,20 @@ export function Experiencia() {
       observer.observe(sectionRef.current);
     }
 
-    return () => observer.disconnect();
+    const onScroll = () => {
+      const el = sectionRef.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const p = (window.innerHeight * 0.6 - r.top) / r.height;
+      setLineProgress(Math.max(0, Math.min(100, p * 100)));
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', onScroll);
+    };
   }, []);
 
   return (
@@ -120,7 +131,7 @@ export function Experiencia() {
           {/* Central line */}
           <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-gray-2 md:-translate-x-1/2">
             <div 
-              className="absolute top-0 left-0 w-full bg-lime transition-all duration-[2000ms] ease-out"
+              className="absolute top-0 left-0 w-full bg-lime shadow-glow"
               style={{ height: `${lineProgress}%` }}
             />
           </div>
