@@ -29,7 +29,7 @@ const facetas = [
   },
   {
     icon: Sprout,
-    titulo: 'Creación con propósito',
+    titulo: 'Tecnología inclusiva',
     idea: 'Tecnología como infraestructura pública: accesible, local y sin barreras.',
     evidencia: 'HearMe, proyecto abierto en etapa inicial',
     href: 'https://github.com/resourceldg/hearme',

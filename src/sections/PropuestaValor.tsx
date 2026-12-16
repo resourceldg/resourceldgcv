@@ -31,7 +31,7 @@ export function PropuestaValor() {
   };
 
   return (
-    <section ref={sectionRef} className="relative py-16 sm:py-24 md:py-32 bg-black">
+    <section id="como-pienso" ref={sectionRef} className="relative py-16 sm:py-24 md:py-32 bg-black scroll-mt-20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div 
           className="relative rounded-3xl overflow-hidden"

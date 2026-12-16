@@ -21,7 +21,7 @@ function App() {
     <main className="relative bg-black min-h-screen">
       {/* Noise texture overlay */}
       <div className="noise-overlay" />
-      <a href="#disciplinas" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-full focus:bg-lime focus:text-black">Saltar al contenido</a>
+      <a href="#como-pienso" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-full focus:bg-lime focus:text-black">Saltar al contenido</a>
       <NavProgreso />
       
       {/* Hero Section */}
