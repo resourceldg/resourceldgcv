@@ -75,7 +75,7 @@ export function PropuestaValor() {
                 transition: 'all 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s'
               }}
             >
-              Propuesta de <span className="text-lime">valor</span>
+              Cómo <span className="text-lime">pienso</span>
             </h2>
 
             <div
@@ -87,27 +87,22 @@ export function PropuestaValor() {
               }}
             >
               <p>
-                Tengo base técnica en <span className="text-white font-medium">arquitectura de software</span>,{' '}
-                <span className="text-white font-medium">backend</span>,{' '}
-                <span className="text-white font-medium">automatización</span> e{' '}
-                <span className="text-white font-medium">IA</span>. Pero mi diferencial no es solo
-                lo que puedo construir: es la capacidad de entender un problema complejo, diseñar
-                una solución coherente y llevarlo a producción con criterio real.
+                Me interesan los problemas que todavía no tienen forma: una operación desordenada, una idea
+                ambiciosa, una pregunta sobre qué puede y qué no debería hacer una máquina. Mi trabajo es darles{' '}
+                <span className="text-white font-medium">estructura</span> sin quitarles{' '}
+                <span className="text-white font-medium">sentido</span>.
               </p>
 
               <p>
-                Me muevo bien en contextos donde la tecnología y la idea necesitan conversar: donde
-                no alcanza con ejecutar, sino que hace falta{' '}
-                <span className="text-white font-medium">pensar el sistema</span>,{' '}
-                <span className="text-white font-medium">traducir la necesidad</span> y tomar
-                decisiones con consecuencias.
+                Pienso los sistemas como conversaciones entre personas, datos y decisiones. Por eso diseño
+                arquitecturas donde la IA <span className="text-white font-medium">propone</span> y una persona{' '}
+                <span className="text-white font-medium">decide</span>, con trazabilidad de por qué.
               </p>
 
               <p>
-                Trabajo con equipos técnicos, con equipos creativos y con equipos que operan en
-                la intersección. Puedo ser el punto de contacto entre{' '}
-                <span className="text-lime font-medium">lo que se necesita</span> y{' '}
-                <span className="text-lime font-medium">lo que se puede construir</span>.
+                Enseñar me obliga a entender en profundidad; escribir, a dudar de lo que creo saber; construir, a
+                comprobarlo. La técnica es la evidencia de{' '}
+                <span className="text-lime font-medium">una forma de pensar</span>, no su límite.
               </p>
             </div>
           </div>

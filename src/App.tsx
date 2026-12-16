@@ -3,6 +3,8 @@ import { PropuestaValor } from './sections/PropuestaValor';
 import { LoQuePuedoAportar } from './sections/LoQuePuedoAportar';
 import { Experiencia } from './sections/Experiencia';
 import { Proyectos } from './sections/Proyectos';
+import { Disciplinas } from './sections/Disciplinas';
+import { Ideas } from './sections/Ideas';
 import { NavProgreso } from './components/NavProgreso';
 import { Capacidades } from './sections/Capacidades';
 import { Enfoque } from './sections/Enfoque';
@@ -19,39 +21,45 @@ function App() {
     <main className="relative bg-black min-h-screen">
       {/* Noise texture overlay */}
       <div className="noise-overlay" />
-      <a href="#proyectos" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-full focus:bg-lime focus:text-black">Saltar al contenido</a>
+      <a href="#disciplinas" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-full focus:bg-lime focus:text-black">Saltar al contenido</a>
       <NavProgreso />
       
       {/* Hero Section */}
       <Hero />
       
-      {/* Propuesta de Valor */}
+      {/* Manifiesto */}
       <PropuestaValor />
-      
-      {/* Lo que puedo aportar */}
-      <LoQuePuedoAportar />
-      
+
+      {/* Un pensamiento, múltiples disciplinas */}
+      <Disciplinas />
+
+      {/* Ideas y libro en escritura */}
+      <Ideas />
+
       {/* Proyectos */}
       <Proyectos />
 
-      {/* Experiencia */}
+      {/* Enseñanza y mentoría */}
+      <div id="docencia" className="scroll-mt-20"><Docencia /></div>
+
+      {/* Trabajemos juntos */}
+      <div id="servicios" className="scroll-mt-20"><LoQuePuedoAportar /></div>
+
+      {/* Trayectoria profesional (CV clásico) */}
       <div id="experiencia" className="scroll-mt-20"><Experiencia /></div>
-      
+
       {/* Capacidades */}
       <Capacidades />
-      
+
       {/* Enfoque */}
       <Enfoque />
-      
-      {/* Docencia */}
-      <div id="docencia" className="scroll-mt-20"><Docencia /></div>
-      
+
       {/* Formación */}
       <Formacion />
-      
+
       {/* Seminarios */}
       <Seminarios />
-      
+
       {/* Idiomas */}
       <Idiomas />
       

@@ -81,7 +81,7 @@ export function Hero() {
               transition: 'all 1s cubic-bezier(0.16, 1, 0.3, 1) 0.6s'
             }}
           >
-            Arquitectura de software · Estrategia de IA · Mentoría técnica
+            Arquitecto de sistemas e ideas · Mentor · Investigador independiente de IA
           </p>
 
           {/* Description */}
@@ -93,9 +93,12 @@ export function Hero() {
               transition: 'all 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.8s'
             }}
           >
-            Diseño y construyo sistemas, herramientas y flujos automatizados para organizaciones
-            que trabajan con complejidad, innovación y exploración.{' '}
-            Me muevo entre la idea, la arquitectura y la implementación.
+            <span className="block font-serif italic text-white text-lg sm:text-xl mb-3" style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}>
+              Tecnología, pensamiento y creación.
+            </span>
+            Exploro las relaciones entre inteligencia, tecnología y experiencia humana. Diseño arquitecturas
+            de software, investigo sistemas inteligentes y acompaño a personas y organizaciones a transformar
+            ideas complejas en proyectos reales.
           </p>
 
           {/* CTA Buttons */}
@@ -107,28 +110,22 @@ export function Hero() {
               transition: 'all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 1s'
             }}
           >
-            <a 
-              href="https://wa.me/542236202061?text=Hola%20Lucas%2C%20vi%20tu%20perfil%20y%20quiero%20hablar%20con%20vos" 
-              target="_blank" 
-              rel="noopener noreferrer"
-            >
-              <Button 
-                size="lg" 
-                className="bg-lime text-black hover:bg-lime/90 font-semibold px-8 py-6 text-base glow-pulse transition-all duration-300 hover:shadow-glow-lg"
-              >
-                <MessageCircle className="w-5 h-5 mr-2" />
-                Hablar por WhatsApp
+            <a href="#ideas">
+              <Button size="lg" variant="outline" className="w-full sm:w-auto border-gray-2 text-white hover:bg-gray-1 hover:border-lime/50 font-semibold px-7 py-6 text-base">
+                Explorar mis ideas
               </Button>
             </a>
-            <Button 
-              size="lg" 
-              variant="outline" 
-              onClick={() => setIsContactModalOpen(true)}
-              className="border-gray-2 text-white hover:bg-gray-1 hover:border-lime/50 font-semibold px-8 py-6 text-base transition-all duration-300"
-            >
-              <Mail className="w-5 h-5 mr-2" />
-              Escribirme por email
-            </Button>
+            <a href="#proyectos">
+              <Button size="lg" variant="outline" className="w-full sm:w-auto border-gray-2 text-white hover:bg-gray-1 hover:border-lime/50 font-semibold px-7 py-6 text-base">
+                Conocer mis proyectos
+              </Button>
+            </a>
+            <a href="#contacto">
+              <Button size="lg" className="w-full sm:w-auto bg-lime text-black hover:bg-lime/90 font-semibold px-7 py-6 text-base hover:shadow-glow-lg">
+                <MessageCircle className="w-5 h-5 mr-2" />
+                Trabajemos juntos
+              </Button>
+            </a>
           </div>
 
           {/* Social Links */}

@@ -130,7 +130,7 @@ export function Experiencia() {
               transition: 'all 0.8s cubic-bezier(0.16, 1, 0.3, 1)'
             }}
           >
-            Experiencia <span className="text-lime">relevante</span>
+            Trayectoria <span className="text-lime">profesional</span>
           </h2>
         </div>
 

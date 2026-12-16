@@ -10,34 +10,34 @@ import {
 
 const aportes = [
   {
-    icon: Workflow,
-    title: 'Sistemas y herramientas a medida',
-    description: 'Soluciones digitales diseñadas para necesidades reales: plataformas, herramientas internas, entornos de producción. Sin sobrediseño, sin deuda técnica innecesaria.'
-  },
-  {
-    icon: Plug,
-    title: 'Automatización de procesos',
-    description: 'Identifico lo que consume tiempo o genera error y lo convierto en flujo. Desde scripts simples hasta pipelines complejos con lógica de negocio real.'
+    icon: Database,
+    title: 'Revisión de arquitectura',
+    description: 'Una mirada externa sobre un sistema existente o por construir: riesgos, decisiones, alternativas y un camino posible.'
   },
   {
     icon: Brain,
-    title: 'IA aplicada a contextos reales',
-    description: 'Agentes, asistentes y flujos con LLMs integrados a APIs, bases de datos, documentos y herramientas externas. IA que hace algo útil, no IA decorativa.'
-  },
-  {
-    icon: Database,
-    title: 'Arquitecturas para entornos complejos',
-    description: 'Diseño sistemas que pueden crecer, cambiar y sostenerse. Con criterio de infraestructura, datos y seguridad desde el principio.'
-  },
-  {
-    icon: BarChart3,
-    title: 'Integración entre sistemas y disciplinas',
-    description: 'Conecto tecnologías, fuentes de datos y necesidades de negocio. También conecto perfiles técnicos con perfiles no técnicos.'
+    title: 'Estrategia y diseño de soluciones con IA',
+    description: 'Dónde la IA aporta y dónde no; cómo integrarla con supervisión humana, trazabilidad y costos razonables.'
   },
   {
     icon: Shield,
-    title: 'Prototipado e I+D técnico',
-    description: 'Validación rápida de ideas, exploración técnica y construcción de pruebas funcionales para proyectos experimentales o de investigación aplicada.'
+    title: 'Mentoría técnica',
+    description: 'Acompañamiento a personas y equipos para pensar mejor sus sistemas: arquitectura, calidad, IA aplicada e IoT.'
+  },
+  {
+    icon: Workflow,
+    title: 'Automatización inteligente',
+    description: 'Flujos donde la máquina ordena y propone, y la persona aprueba. Sin cajas negras.'
+  },
+  {
+    icon: Plug,
+    title: 'Tecnología creativa e IoT',
+    description: 'Prototipos e investigación aplicada que cruzan hardware, datos, educación y experimentación.'
+  },
+  {
+    icon: BarChart3,
+    title: 'Investigación y colaboración',
+    description: 'Proyectos de I+D, docencia o arte que necesiten a alguien que conecte la pregunta con la implementación.'
   }
 ];
 
@@ -79,7 +79,7 @@ export function LoQuePuedoAportar() {
               transition: 'all 0.8s cubic-bezier(0.16, 1, 0.3, 1)'
             }}
           >
-            Qué puedo <span className="text-lime">aportar</span>
+            Trabajemos <span className="text-lime">juntos</span>
           </h2>
         </div>
 
