@@ -17,7 +17,7 @@
     --secondary: 0 0% 16%;
     --secondary-foreground: 0 0% 100%;
     --muted: 0 0% 16%;
-    --muted-foreground: 0 0% 42%;
+    --muted-foreground: 0 0% 60%;
     --accent: 174 64% 51%;
     --accent-foreground: 0 0% 5.5%;
     --destructive: 0 84.2% 60.2%;
@@ -32,7 +32,7 @@
     --white: #ffffff;
     --gray-1: #1a1a1a;
     --gray-2: #2a2a2a;
-    --gray-3: #6c6c6c;
+    --gray-3: #9a9a9a;
   }
 }
 

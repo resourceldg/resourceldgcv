@@ -18,7 +18,7 @@ module.exports = {
         gray: {
           1: "#1a1a1a",
           2: "#2a2a2a",
-          3: "#6c6c6c",
+          3: "#9a9a9a",
         },
         primary: {
           DEFAULT: "hsl(var(--primary))",
