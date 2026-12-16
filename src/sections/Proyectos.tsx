@@ -125,7 +125,7 @@ export function Proyectos() {
             Sistemas <span className="text-lime">funcionando</span>
           </h2>
           <p className="text-gray-3 max-w-2xl mx-auto">
-            No demos: proyectos que corren, se mantienen y se pueden revisar.
+            Proyectos reales: un sistema en producción, código abierto y material docente que se puede revisar.
           </p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">

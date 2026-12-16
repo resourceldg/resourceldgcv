@@ -50,24 +50,24 @@ function Arrow({ label }: { label?: string }) {
 function Diagram() {
   return (
     <figure className="my-8">
-      <div className="mx-auto max-w-xl" role="img" aria-label="Architecture: WhatsApp messages go through a self-hosted WAHA bridge into Estiba, which ingests, transcribes, extracts and drafts for approval. Estiba pushes snapshots to Horizon and applies commands queued by Horizon. AI assistants work on Horizon through MCP. A person approves.">
+      <div className="mx-auto max-w-xl" role="img" aria-label="Architecture: WhatsApp messages go through a self-hosted messaging gateway into Estiba, the operations service, which ingests, transcribes, extracts and drafts for approval. Estiba pushes snapshots to Horizon, the decision dashboard, and applies commands queued by Horizon. AI assistants work on Horizon through attributed actions. A person decides.">
         <Box title="WhatsApp" items={['Customers: text, photos, voice notes']} />
         <Arrow />
-        <Box title="WAHA (self-hosted bridge)" items={['Receives and sends messages']} />
+        <Box title="Messaging gateway (self-hosted)" items={['Receives and sends messages']} />
         <Arrow />
         <Box
           accent
-          title="Estiba · Python, FastAPI, SQLite"
+          title="Estiba · operations service"
           items={['ingest → transcribe (local Whisper)', 'extract by rules, with citations', 'job engine → approval inbox']}
         />
         <Arrow label="snapshots ↓ · commands ↑" />
         <Box
           accent
-          title="Horizon · serverless JS + Postgres (Neon)"
+          title="Horizon · decision dashboard"
           items={['ledger · tasks · decision cards · MCP server']}
         />
         <Arrow label="MCP" />
-        <Box title="AI assistants via MCP" items={['Propose and verify; every write tagged with its actor']} />
+        <Box title="AI assistants" items={['Propose and verify through auditable, attributed actions']} />
         <div className="mt-4 rounded-2xl border border-dashed border-white/30 p-4 text-center">
           <span className="text-white font-semibold">A person decides.</span>{' '}
           <span className="text-gray-3 text-sm">Approves messages, jobs and money movements.</span>
@@ -106,9 +106,17 @@ const indice = [
 function CaseStudy() {
   const [progreso, setProgreso] = useState(0);
   useEffect(() => {
-    const on = () => {
+    let pendiente = false;
+    const medir = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       setProgreso(max > 0 ? window.scrollY / max : 0);
+      pendiente = false;
+    };
+    const on = () => {
+      if (!pendiente) {
+        pendiente = true;
+        requestAnimationFrame(medir);
+      }
     };
     on();
     window.addEventListener('scroll', on, { passive: true });
@@ -133,6 +141,11 @@ function CaseStudy() {
           I didn&apos;t want a chatbot that negotiates on my behalf. I wanted a system that reads everything, organises it,
           proposes the next action with evidence, and lets me decide.
         </p>
+        <p className="mt-4 text-sm text-gray-3 leading-relaxed border-l-2 border-gray-2 pl-4">
+          <span className="text-white">My role:</span> I defined the problem, designed and directed the architecture, set
+          the rules and review every change. Much of the code is written and tested with AI coding assistants, working under
+          that direction.
+        </p>
       </header>
 
       <div className="max-w-3xl mx-auto px-5 sm:px-8 lg:grid lg:grid-cols-[1fr] relative">
@@ -155,14 +168,17 @@ function CaseStudy() {
             arrive through WhatsApp, many from Meta click-to-chat ads. Requests come as text, photos and voice notes, at any
             hour, while I&apos;m driving or loading.
           </p>
-          <p className="text-gray-3 mt-4">Measured on my own conversations (October–November 2026):</p>
+          <p className="text-gray-3 mt-4">What I measured in my own conversations before building:</p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
-            <Stat value="62 min" label="My median first reply, across 53 ad conversations." />
-            <Stat value="25 s" label="Median time to a customer's second message: people write in bursts and expect an answer while they're still there." />
-            <Stat value="37%" label="Of 191 customer conversations since September never said what they needed after the first click." />
+            <Stat value="62 min" label="My median first reply. Sample: 53 conversations from ads, October–November 2026." />
+            <Stat value="25 s" label="Median gap between a customer's first and second message, in the same 53 conversations: people write in bursts." />
+            <Stat value="37%" label="Of 191 customer conversations (September–November 2026) never said what they needed after the first message." />
           </div>
           <p className="text-gray-3 mt-6">
-            The main cause of lost jobs was <span className="text-white">silence</span>, not explicit price rejection.
+            The first two numbers describe the same sample but measure different things; together they show the gap between how
+            fast people write and how fast I could answer. The 37% is a different, larger population. In my review of lost
+            jobs, <span className="text-white">silence</span> appeared more often than an explicit price rejection. That is a
+            qualitative observation, not a measured cause.
           </p>
 
           <H2 id="architecture">Architecture</H2>
@@ -182,8 +198,8 @@ function CaseStudy() {
             </li>
             <li>
               <span className="text-white font-medium">Approval inbox.</span> Messages to customers are drafted and wait for
-              approval. The only automatic messages are a narrow, flag-controlled set (a first greeting, a &ldquo;busy right
-              now&rdquo; reply), capped per conversation.
+              approval. A few messages are sent automatically by rule: a narrow, flag-controlled set (a first greeting, a
+              &ldquo;busy right now&rdquo; reply), capped per conversation. Everything else waits for me.
             </li>
           </ul>
 
@@ -212,23 +228,9 @@ function CaseStudy() {
 
           <h3 className="text-xl font-semibold text-white mt-10 mb-3">Infrastructure</h3>
           <p className="text-gray-3">
-            Everything runs on a home server provisioned with Ansible (CIS hardening, Tailscale, firewall, automatic
-            updates), in Docker. Each deploy:
+            Everything runs self-hosted on a hardened server provisioned as code, in containers. Every deploy is guarded by
+            verified backups, integrity checks, health probes and a one-command rollback.
           </p>
-          <ol className="mt-4 grid sm:grid-cols-5 gap-3 text-sm">
-            {[
-              'Checks a tree hash of the running code',
-              'Backs up with the SQLite backup API and runs integrity_check',
-              'Tags the previous image',
-              'Keeps the previous source tree for one-command rollback',
-              'Runs a health check',
-            ].map((s, i) => (
-              <li key={s} className="p-4 rounded-xl bg-gray-1 border border-gray-2/60 text-gray-3">
-                <span className="block text-lime font-bold mb-1">{i + 1}</span>
-                {s}
-              </li>
-            ))}
-          </ol>
 
           <H2 id="failure">A real failure and the fix</H2>
           <p className="text-gray-3">
@@ -256,8 +258,8 @@ function CaseStudy() {
           </ol>
           <p className="text-gray-3 mt-8">
             Each attempt was checked against <span className="text-white">anonymised real conversations</span> turned into
-            regression tests. The suite has about 1,400 tests. After the deploy, I re-evaluated production: 2 of 33 open
-            jobs had a standing rejection, both correct.
+            regression tests. Today the suite has 1,398 passing tests (December 2026). In a one-off check right after
+            deploying the fix (13 December 2026), 2 of the 33 open jobs had a standing rejection, and both were correct.
           </p>
           <blockquote className="mt-8 border-l-2 border-lime pl-5 text-white text-lg">
             The source of truth is the conversation, not the derived state. Any status, agenda item or card must cite message
@@ -273,7 +275,7 @@ function CaseStudy() {
                 <li>Job engine, approval inbox, narrow automations with caps</li>
                 <li>Estiba → Horizon snapshots, Horizon → Estiba commands</li>
                 <li>Auditable ledger, MCP access with actor attribution</li>
-                <li>Hardened self-hosted infra, verified backups, rollback</li>
+                <li>Hardened self-hosted infrastructure, verified backups, rollback</li>
               </ul>
             </div>
             <div className="rounded-2xl p-5 border border-dashed border-gray-2">
@@ -290,7 +292,7 @@ function CaseStudy() {
 
           <H2 id="stack">Stack</H2>
           <ul className="flex flex-wrap gap-2">
-            {['Python', 'FastAPI', 'SQLite', 'faster-whisper', 'WAHA', 'JavaScript (serverless)', 'PostgreSQL (Neon)', 'MCP', 'Docker', 'Ansible', 'Tailscale', 'pytest'].map((t) => (
+            {['Python', 'FastAPI', 'SQLite', 'faster-whisper', 'JavaScript (serverless)', 'PostgreSQL', 'MCP', 'Docker', 'Ansible', 'pytest'].map((t) => (
               <li key={t} className="text-sm px-3 py-1.5 rounded-full bg-gray-1 border border-gray-2 text-gray-3">
                 {t}
               </li>

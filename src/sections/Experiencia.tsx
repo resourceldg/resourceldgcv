@@ -93,12 +93,20 @@ export function Experiencia() {
       observer.observe(sectionRef.current);
     }
 
-    const onScroll = () => {
+    let pendiente = false;
+    const medir = () => {
+      pendiente = false;
       const el = sectionRef.current;
       if (!el) return;
       const r = el.getBoundingClientRect();
       const p = (window.innerHeight * 0.6 - r.top) / r.height;
       setLineProgress(Math.max(0, Math.min(100, p * 100)));
+    };
+    const onScroll = () => {
+      if (!pendiente) {
+        pendiente = true;
+        requestAnimationFrame(medir);
+      }
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
