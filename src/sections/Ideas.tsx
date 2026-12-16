@@ -2,13 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 
 /**
  * Ideas y libro en escritura. Solo el hecho del libro (sin título, editorial,
- * fecha ni capítulos) y las preguntas que lo mueven. Nada publicado que no exista.
+ * fecha ni capítulos). Nada publicado que no exista. Las preguntas quedan para
+ * cuando Lucas las escriba con su voz.
  */
-const preguntas = [
-  '¿Qué tipo de inteligencia estamos construyendo, y cuál estamos dejando de ejercer?',
-  '¿La memoria es un registro, o una reconstrucción que se rehace cada vez?',
-  '¿Dónde tiene que quedar la decisión humana cuando un sistema propone?',
-];
 
 export function Ideas() {
   const ref = useRef<HTMLElement>(null);
@@ -38,24 +34,12 @@ export function Ideas() {
         <h2 className="text-3xl sm:text-4xl lg:text-5xl text-white leading-tight mb-8">
           La arquitectura de software es una de las formas en que pienso. <span className="text-lime">No la única.</span>
         </h2>
-        <p className="text-gray-3 text-base sm:text-lg leading-relaxed mb-10">
+        <p className="text-gray-3 text-base sm:text-lg leading-relaxed">
           Estoy escribiendo un libro que explora la ontología de la inteligencia artificial y la relación entre inteligencia,
-          memoria, creatividad y experiencia humana. Todavía está en proceso. Estas son algunas de las preguntas que lo mueven:
+          memoria, creatividad y experiencia humana. Todavía está en proceso.
         </p>
-        <ol className="space-y-5">
-          {preguntas.map((p, i) => (
-            <li key={p} className="flex gap-5 items-baseline">
-              <span className="font-serif text-2xl text-lime/80 tabular-nums" aria-hidden="true">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <p className="text-white text-lg sm:text-xl leading-snug" style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}>
-                {p}
-              </p>
-            </li>
-          ))}
-        </ol>
-        <p className="mt-10 text-gray-3">
-          Si estas preguntas te interesan desde la investigación, la docencia o el arte,{' '}
+        <p className="mt-8 text-gray-3">
+          Si estos temas te interesan desde la investigación, la docencia o el arte,{' '}
           <a href="#contacto" className="text-lime underline underline-offset-4 hover:no-underline">
             conversemos
           </a>
