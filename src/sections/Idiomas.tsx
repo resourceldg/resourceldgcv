@@ -9,7 +9,7 @@ const idiomas = [
   },
   {
     nombre: 'Inglés',
-    nivel: 'Técnico — documentación, APIs y herramientas',
+    nivel: 'Técnico — lectura y escritura; oral intermedio',
     porcentaje: 75
   },
   {

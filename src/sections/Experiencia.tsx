@@ -2,14 +2,52 @@ import { useEffect, useRef, useState } from 'react';
 
 const experiencias = [
   {
-    empresa: 'Automatización e IA aplicada',
-    periodo: '2024 – Presente',
-    titulo: 'Diseño de agentes, flujos e infraestructura inteligente',
+    empresa: 'ResourceLDG',
+    periodo: '2023 – Presente',
+    titulo: 'Consultor en arquitectura de software e IA aplicada',
     logros: [
-      'Diseño de agentes y flujos automáticos para tareas complejas o repetitivas con lógica real.',
-      'Integración con APIs, bases de datos, memoria persistente y herramientas externas.',
-      'Desarrollo orientado a utilidad: IA que resuelve algo concreto, no demos.',
-      'Aplicación de pensamiento sistémico para convertir problemas difusos en arquitecturas ejecutables.'
+      'Estiba + Horizon: sistema de operaciones con humano en el circuito (Python/FastAPI, WhatsApp, transcripción local con Whisper, PostgreSQL, MCP) en producción para un pequeño negocio, con registro auditable y asistentes de IA que proponen mientras una persona aprueba.',
+      'homelab: infraestructura como código con Ansible y Docker Compose, hardening CIS, respaldos, monitoreo y CI.',
+      'panol-iot: control de acceso con ESP32 y trazabilidad, con un núcleo de máquina de estados y adaptadores MQTT/HTTP.',
+      'Relevamiento del proceso, diseño de la arquitectura, integración con lo existente y acompañamiento de la implementación.'
+    ]
+  },
+  {
+    empresa: 'ISFT N.º 238',
+    periodo: '2025 – Presente',
+    titulo: 'Docente — Tecnicatura Superior en Internet de las Cosas y Sistemas Embebidos',
+    logros: [
+      'Materias 2026 (2.º año): Desarrollo de Sistemas de Inteligencia Artificial, Ciencia de Datos, Seguridad para IoT, Procesamiento de Aprendizaje Automático, PP2: Programación para IoT y Arquitectura del Nodo IoT.',
+      'Coordinación de proyectos entre materias alrededor de un proyecto integrador común.'
+    ]
+  },
+  {
+    empresa: 'Dirección General de Cultura y Educación (PBA)',
+    periodo: '2018 – Presente',
+    titulo: 'Docente de informática y EMATP titular',
+    logros: [
+      'Enseñanza de informática, IoT e IA aplicada en educación técnica de la Provincia de Buenos Aires.',
+      'EMATP titular en la EEST N.º 3, acompañando a estudiantes en proyectos tecnológicos prácticos.'
+    ]
+  },
+  {
+    empresa: 'Baby Back Shop',
+    periodo: '2022 – 2026',
+    titulo: 'QA Automation Engineer',
+    logros: [
+      'Primer rol de QA dedicado en una startup argentina de e-commerce: práctica de automatización construida desde cero.',
+      'Estrategia de pruebas y armado de los entornos de test.',
+      'Pruebas automatizadas end-to-end y de aceptación con Cucumber (BDD).'
+    ]
+  },
+  {
+    empresa: 'Walatic Desarrollos IoT',
+    periodo: '2018 – 2022',
+    titulo: 'IT Specialist',
+    logros: [
+      'Consultoría IT y análisis de sistemas para clientes de textil, construcción, comercio y tecnología, dentro de un estudio de desarrollo IoT.',
+      'Soluciones con Python, FastAPI, Docker, JavaScript, Svelte y Linux; liderazgo de proyectos chicos de punta a punta.',
+      'Calidad de software mediante testing y soporte técnico.'
     ]
   },
   {
@@ -122,6 +160,7 @@ export function Experiencia() {
                       {/* Header */}
                       <div className="flex flex-wrap items-center gap-3 mb-4">
                         <span className="text-lime font-semibold text-lg">{exp.empresa}</span>
+                        <span className="text-gray-3 text-xs sm:text-sm">{exp.periodo}</span>
                       </div>
 
                       <h3 className="text-white font-medium text-sm sm:text-base md:text-lg mb-4">

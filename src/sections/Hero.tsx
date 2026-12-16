@@ -72,7 +72,7 @@ export function Hero() {
               transition: 'all 1s cubic-bezier(0.16, 1, 0.3, 1) 0.6s'
             }}
           >
-            Software Architect · AI Automation · Multidisciplinary Builder
+            Arquitectura de software · Estrategia de IA · Mentoría técnica
           </p>
 
           {/* Description */}

@@ -49,7 +49,9 @@ export function Docencia() {
               }}
             >
               <p>
-                Docente de nivel superior en{' '}
+                Docente desde 2018 en la educación técnica bonaerense: EMATP titular en la
+                EEST N.º 3 y, desde 2025, docente en la Tecnicatura Superior en IoT y Sistemas
+                Embebidos del ISFT N.º 238, en{' '}
                 <span className="text-white font-medium">programación</span>,{' '}
                 <span className="text-white font-medium">inteligencia artificial</span>,{' '}
                 <span className="text-white font-medium">seguridad</span>,{' '}
