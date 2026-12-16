@@ -48,7 +48,9 @@ export function Hero() {
             <div className="relative inline-block">
               <div className="w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-2 border-lime/30 shadow-glow mx-auto">
                 <img 
-                  src="/profile.png" 
+                  src="/profile.webp"
+                  width={480}
+                  height={480} 
                   alt="Lucas Daniel Gomez - ResourceLDG"
                   className="w-full h-full object-cover"
                 />
