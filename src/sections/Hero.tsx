@@ -81,7 +81,7 @@ export function Hero() {
               transition: 'all 1s cubic-bezier(0.16, 1, 0.3, 1) 0.6s'
             }}
           >
-            Arquitecto de sistemas e ideas · Mentor · Investigador independiente de IA
+            Arquitecto de sistemas e ideas · Mentor
           </p>
 
           {/* Description */}
@@ -96,9 +96,9 @@ export function Hero() {
             <span className="block font-serif italic text-white text-lg sm:text-xl mb-3" style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}>
               Tecnología, pensamiento y creación.
             </span>
-            Exploro las relaciones entre inteligencia, tecnología y experiencia humana. Diseño arquitecturas
-            de software, investigo sistemas inteligentes y acompaño a personas y organizaciones a transformar
-            ideas complejas en proyectos reales.
+            Investigo la relación entre IA, pensamiento y experiencia humana. Diseño arquitecturas
+            de software y acompaño a personas y organizaciones a transformar ideas complejas en
+            proyectos reales.
           </p>
 
           {/* CTA Buttons */}
