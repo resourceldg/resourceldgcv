@@ -15,7 +15,7 @@ export function Footer() {
             <div className="text-center md:text-left">
               <span className="text-white font-semibold text-base sm:text-lg">ResourceLDG</span>
               <p className="text-gray-3 text-sm mt-1">
-                Lucas Daniel Gomez — Arquitecto de Automatización & Backend
+                Lucas Daniel Gomez — Arquitectura de software, IA y mentoría técnica
               </p>
             </div>
 

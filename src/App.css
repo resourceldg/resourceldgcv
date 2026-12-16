@@ -7,13 +7,13 @@ html {
 
 /* Selection color */
 ::selection {
-  background-color: rgba(45, 212, 191, 0.3);
-  color: white;
+  background-color: rgba(95, 138, 114, 0.25);
+  color: #343e46;
 }
 
 /* Focus styles */
 *:focus-visible {
-  outline: 2px solid #2dd4bf;
+  outline: 2px solid #46705a;
   outline-offset: 2px;
 }
 

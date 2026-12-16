@@ -13,12 +13,14 @@ module.exports = {
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
-        lime: "#2dd4bf",
-        black: "#0e0e0e",
+        lime: "#46705a",
+        black: "#eeede8",
+        white: "#343e46",
+        sage: "#5f8a72",
         gray: {
-          1: "#1a1a1a",
-          2: "#2a2a2a",
-          3: "#9a9a9a",
+          1: "#f6f5f1",
+          2: "#dcdbd4",
+          3: "#5c6870",
         },
         primary: {
           DEFAULT: "hsl(var(--primary))",
@@ -68,8 +70,8 @@ module.exports = {
       },
       boxShadow: {
         xs: "0 1px 2px 0 rgb(0 0 0 / 0.05)",
-        glow: "0 0 30px rgba(45, 212, 191, 0.3)",
-        "glow-lg": "0 0 60px rgba(45, 212, 191, 0.4)",
+        glow: "5px 5px 12px #c9c8c0a6, -5px -5px 12px #ffffffd9",
+        "glow-lg": "9px 9px 22px #c9c8c0b3, -9px -9px 22px #ffffffe6",
       },
       keyframes: {
         "accordion-down": {

@@ -25,7 +25,8 @@ interface Pulse {
   speed: number;
 }
 
-const ACCENT = '45, 212, 191';
+const ACCENT = '95, 138, 114';
+const INK = '52, 62, 70';
 const LINK_DIST = 165;
 
 export function Starfield() {
@@ -129,7 +130,7 @@ export function Starfield() {
         const nb = nodes[b];
         const d = Math.hypot(na.x - nb.x, na.y - nb.y);
         if (d > LINK_DIST * 1.25) continue;
-        const alpha = (1 - d / (LINK_DIST * 1.25)) * 0.3 * ease;
+        const alpha = (1 - d / (LINK_DIST * 1.25)) * 0.38 * ease;
         if (alpha <= 0.005) continue;
         ctx.strokeStyle = `rgba(${ACCENT}, ${alpha})`;
         ctx.beginPath();
@@ -143,7 +144,7 @@ export function Starfield() {
         for (const n of nodes) {
           const d = Math.hypot(mouse.x - n.x, mouse.y - n.y);
           if (d < 160) {
-            ctx.strokeStyle = `rgba(255, 255, 255, ${(1 - d / 160) * 0.35})`;
+            ctx.strokeStyle = `rgba(${INK}, ${(1 - d / 160) * 0.35})`;
             ctx.beginPath();
             ctx.moveTo(mouse.x, mouse.y);
             ctx.lineTo(n.x, n.y);
@@ -151,8 +152,8 @@ export function Starfield() {
           }
         }
         const g = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 26);
-        g.addColorStop(0, 'rgba(255,255,255,0.5)');
-        g.addColorStop(1, 'rgba(255,255,255,0)');
+        g.addColorStop(0, 'rgba(95,138,114,0.35)');
+        g.addColorStop(1, 'rgba(95,138,114,0)');
         ctx.fillStyle = g;
         ctx.beginPath();
         ctx.arc(mouse.x, mouse.y, 26, 0, Math.PI * 2);
@@ -188,7 +189,7 @@ export function Starfield() {
         const tw = reduceMotion ? 0 : Math.sin(t * 1.6 + n.phase) * 0.2;
         const near = mouse.active ? Math.max(0, 1 - Math.hypot(mouse.x - n.x, mouse.y - n.y) / 160) : 0;
         const a = Math.min(1, 0.45 + tw + near * 0.5);
-        ctx.fillStyle = near > 0 ? `rgba(${ACCENT}, ${a})` : `rgba(255, 255, 255, ${a})`;
+        ctx.fillStyle = near > 0 ? `rgba(${ACCENT}, ${a})` : `rgba(${INK}, ${a * 0.55})`;
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r + near * 1.4, 0, Math.PI * 2);
         ctx.fill();

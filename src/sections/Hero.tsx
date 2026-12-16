@@ -29,7 +29,7 @@ export function Hero() {
         <Starfield />
         
         {/* Halo detrás del nombre para legibilidad sobre la red */}
-        <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse 45% 40% at 50% 50%, rgba(0,0,0,0.85), transparent 70%)' }} />
+        <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse 45% 40% at 50% 50%, rgba(238,237,232,0.92), transparent 70%)' }} />
 
         {/* Subtle gradient overlay */}
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black pointer-events-none" />
